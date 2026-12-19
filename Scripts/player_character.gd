@@ -19,6 +19,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if direction_x < 0:
 			animated_sprite_2d.flip_h = true
+
 			last_facing_direction = Vector2(direction_x,0)
 		elif direction_x > 0:
 			animated_sprite_2d.flip_h = false

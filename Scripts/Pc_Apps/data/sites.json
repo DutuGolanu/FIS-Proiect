@@ -1,0 +1,113 @@
+{
+  "New Tab": {
+	"comentariu": "exista New Tab in fisieru asta json ca poate pe viitor punem toate datele in fisier aci",
+	"title": "New Tab",
+	"description": "Pagina de start a Super Secret Browser.",
+	"keywords": ["home", "start", "search"],
+	"category": "system",
+	"blocks": [
+	  { "type": "spacer", "height": 35 },
+	  { "type": "heading", "text": "Super Secret Browser", "size": 42, "align": "center", "color": "#000103" },
+	  { "type": "text", "text": "Search the web", "color": "#666666", "align": "left" },
+	  {
+		"type": "links",
+		"align": "center",
+		"items": [
+		  { "label": "website 1", "target": "https://purr-archive.local" },
+		  { "label": "website 2", "target": "https://site2.local" },
+		  { "label": "website 3", "target": "https://site3.local" },
+		  { "label": "website 4", "target": "https://site4.local" },
+		  { "label": "website 5", "target": "https://site5.local" }
+		]
+	  }
+	]
+  },
+  "https://purr-archive.local": {
+	"title": "PurrArchive",
+	"description": "Cat photo collection, field notes, and sleep archives.",
+	"keywords": ["cats", "feline", "purr", "archive"],
+	"blocks": [
+	  {
+		"type": "heading",
+		"text": "PurrArchive — Feline Index",
+		"size": 30,
+		"align": "left",
+		"color": "#e6edf3"
+	  },
+	  {
+		"type": "text",
+		"text": "Welcome. We only upload cats sleeping in cardboard boxes and short observer notes here.",
+		"color": "#9aa4b2",
+		"align": "left"
+	  },
+	  {
+		"type": "heading",
+		"text": "Recent Entries",
+		"size": 20,
+		"align": "left",
+		"color": "#e6edf3"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#01 Mochi[/b] — sleeps 18 hours on the radiator. Upload note: [code]seg1=7K9-[/code]",
+		"color": "#c9d1d9",
+		"align": "left"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#02 Ash[/b] — tracks the monitor cursor. [color=#141619]seg2=M4X2-[/color] Nothing unusual in the log.",
+		"color": "#c9d1d9",
+		"align": "left"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#03 Pixel[/b] — accidentally wiped /tmp/meow. [code]seg3=Q8R[/code]",
+		"color": "#c9d1d9",
+		"align": "left"
+	  },
+	  {
+		"type": "link",
+		"label": "View error log (purr-archive.local/debug)",
+		"target": "https://purr-archive.local/debug"
+	  },
+	  {
+		"type": "download",
+		"label": "cat_wallpaper_pack.zip",
+		"file_id": "purr_pack_01"
+	  }
+	]
+  },
+  "https://purr-archive.local/debug": {
+	"title": "PurrArchive // Debug",
+	"description": "Session dump for the feline node.",
+	"keywords": ["debug", "cats", "key"],
+	"category": "system",
+	"access": "public",
+	"blocks": [
+	  {
+		"type": "heading",
+		"text": "Session Dump",
+		"size": 24,
+		"align": "left",
+		"color": "#7ee787"
+	  },
+	  {
+		"type": "text",
+		"text": "ERR_NO_MOUSE_FOUND // token_b64: [color=#141619]N0T-A-R3AL-K3Y[/color] (check seg1+seg2+seg3 from index).",
+		"color": "#8b949e",
+		"align": "left"
+	  },
+	  {
+		"type": "link",
+		"label": "Back to PurrArchive",
+		"target": "https://purr-archive.local"
+	  }
+	]
+  },
+  "https://site2.local": {
+  },
+  "https://site3.local": {
+  },
+  "https://site4.local": {
+  },
+}

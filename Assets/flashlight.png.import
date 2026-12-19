@@ -2,16 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<<< HEAD:Assets/flashlight.png.import
 uid="uid://bxtpyljad6lpq"
 path="res://.godot/imported/flashlight.png-8330afeffcf46318cbaca0ba3c9fc1aa.ctex"
+========
+uid="uid://dn82e0vssmpnp"
+path="res://.godot/imported/images.png-e89c797cddb22ebdaae1d048c18396a9.ctex"
+>>>>>>>> origin/main:Assets/images.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
+<<<<<<<< HEAD:Assets/flashlight.png.import
 source_file="res://Assets/flashlight.png"
 dest_files=["res://.godot/imported/flashlight.png-8330afeffcf46318cbaca0ba3c9fc1aa.ctex"]
+========
+source_file="res://Assets/images.png"
+dest_files=["res://.godot/imported/images.png-e89c797cddb22ebdaae1d048c18396a9.ctex"]
+>>>>>>>> origin/main:Assets/images.png.import
 
 [params]
 

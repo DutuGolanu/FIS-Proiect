@@ -14,7 +14,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [node name="Flashlight" type="PointLight2D" unique_id=573605052]
-position = Vector2(-79, 1)
+position = Vector2(-79, 0)
 energy = 1.2
 texture = SubResource("GradientTexture2D_0kh7f")
 offset = Vector2(80, 0)
@@ -22,6 +22,8 @@ texture_scale = 1.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=191318330]
 texture_filter = 1
-position = Vector2(79, 0)
-scale = Vector2(0.44642857, 0.44642857)
-texture = ExtResource("1_5higp")
+
+position = Vector2(78, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_h3kvc")
+
