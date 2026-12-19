@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://cctgvgpd1p763" path="res://Scripts/dormitor.gd" id="1_hh5uf"]
 [ext_resource type="PackedScene" uid="uid://fe04lx08pprm" path="res://Scenes/player_character.tscn" id="2_v1qfn"]
 [ext_resource type="Texture2D" uid="uid://y6s6uknwjy6x" path="res://Assets/tileset3.png" id="3_hh5uf"]
-[ext_resource type="PackedScene" path="res://Scenes/inventory_ui.tscn" id="5_u7krg"]
-
-
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6whob"]
 texture = ExtResource("3_hh5uf")

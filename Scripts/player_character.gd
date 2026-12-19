@@ -9,13 +9,7 @@ var last_facing_direction : Vector2
 func _physics_process(delta: float) -> void:
 	var direction_x := Input.get_axis("move_left", "move_right")
 	var direction_y := Input.get_axis("move_up", "move_down")
-	
-<<<<<<< Updated upstream
-	if direction_x < 0:
-		animated_sprite_2d.flip_h = true
-	elif direction_x > 0:
-		animated_sprite_2d.flip_h = false
-=======
+
 	if Global.is_equipped("lanterna"):
 		var mouse_dx := get_global_mouse_position().x - global_position.x
 		if mouse_dx < -20.0:
@@ -29,13 +23,12 @@ func _physics_process(delta: float) -> void:
 		elif direction_x > 0:
 			animated_sprite_2d.flip_h = false
 			last_facing_direction = Vector2(direction_x,0)
->>>>>>> Stashed changes
-		
+
 	if direction_x or direction_y:
 		animated_sprite_2d.play("run")
 	else:
 		animated_sprite_2d.play("default")
-	
+
 	if direction_x:
 		velocity.x = direction_x * SPEED
 	else:

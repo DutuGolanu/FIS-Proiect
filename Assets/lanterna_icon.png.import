@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2kbu1cyd5uct"
-path="res://.godot/imported/Fundal_main_menu.jpg-dc28b7e652224478f863dc92f08457f2.ctex"
+uid="uid://ct6bhctkmyosj"
+path="res://.godot/imported/lanterna_icon.png-50a2775d0d4a1786d449772fea36308f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Fundal_main_menu.jpg"
-dest_files=["res://.godot/imported/Fundal_main_menu.jpg-dc28b7e652224478f863dc92f08457f2.ctex"]
+source_file="res://Assets/lanterna_icon.png"
+dest_files=["res://.godot/imported/lanterna_icon.png-50a2775d0d4a1786d449772fea36308f.ctex"]
 
 [params]
 
