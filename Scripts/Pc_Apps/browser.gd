@@ -12,11 +12,25 @@ var address_bar: LineEdit
 var page: VBoxContainer
 var page_title: Label
 
+var sites: Dictionary = {}
+
+func _load_sites() -> void:
+	var file := FileAccess.open("res://Scripts/Pc_Apps/data/sites.json", FileAccess.READ)
+	if file == null:
+		push_warning("Nu pot deschide res://data/sites.json")
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		sites = parsed
+		print("datele au fost parsed cu succes")
 
 func _ready() -> void:
 	hide()
 	browser_open = false
 	_build_browser()
+	navigate_requested.connect(_navigate)
+	#download_requested.connect(_on_download_requested)
+	#orm_submitted.connect(_on_form_submitted)
 
 
 func open_browser() -> void:
@@ -34,6 +48,7 @@ func is_browser_open() -> bool:
 
 
 func _build_browser() -> void:
+	_load_sites()
 	var viewport = $browser_SubViewport
 
 	browser_ui = Control.new()
@@ -199,17 +214,17 @@ func _navigate(value: String) -> void:
 	if destination.is_empty():
 		return
 
-	if destination.begins_with("search://"):
-		destination = destination.trim_prefix("search://")
+	#if destination.begins_with("search://"):
+		#destination = destination.trim_prefix("search://")
 
 	if destination == "New Tab":
 		_go_home()
 		return
 
-	if destination.contains(" ") or not destination.contains("."):
-		destination = "search://" + destination
-	elif not destination.begins_with("http://") and not destination.begins_with("https://"):
-		destination = "https://" + destination
+	#if destination.contains(" ") or not destination.contains("."):
+		#destination = "search://" + destination
+	#elif not destination.begins_with("http://") and not destination.begins_with("https://"):
+		#destination = "https://" + destination
 
 	var history: Array = tabs[active_tab]["history"]
 	var history_index: int = tabs[active_tab]["history_index"]
@@ -266,9 +281,9 @@ func _go_home() -> void:
 # PAGE DISPLAY
 
 func _load_page(url: String) -> void:
-	if url.begins_with("search://"):
-		address_bar.text = url.trim_prefix("search://")
-	elif url == "New Tab":
+	#if url.begins_with("search://"):
+		#address_bar.text = url.trim_prefix("search://")
+	if url == "New Tab":
 		address_bar.text = ""
 	else:
 		address_bar.text = url
@@ -278,10 +293,10 @@ func _load_page(url: String) -> void:
 
 	if url == "New Tab" or url == "":
 		_show_homepage()
-	elif url.begins_with("search://"):
-		_show_search_page(url.trim_prefix("search://"))
-	else:
-		_show_website_page(url)
+	elif url.begins_with("https://"):
+		_show_search_page(url)
+	#else:
+		#_show_website_page(url)
 
 
 func _show_homepage() -> void:
@@ -303,11 +318,11 @@ func _show_homepage() -> void:
 	page.add_child(subtitle)
 
 	var websites = [
-		["website 1", "website 1"],
-		["website 2", "website 2"],
-		["website 3", "website 3"],
-		["website 4", "website 4"],
-		["website 5", "website 5"]
+		["meow", "https://purr-archive.local"],
+		["website 2", "https://site2.local"],
+		["website 3", "https://site3.local"],
+		["website 4", "https://site4.local"],
+		["website 5", "https://site5.local"]
 	]
 
 	var list = VBoxContainer.new()
@@ -327,16 +342,25 @@ func _show_homepage() -> void:
 
 
 func _show_search_page(query: String) -> void:
-	var title = Label.new()
-	title.text = "Search results for: " + query
-	title.add_theme_font_size_override("font_size", 27)
-	title.add_theme_color_override("font_color", Color.BLACK)
-	page.add_child(title)
+	if sites.has(query):
+		var site_data: Dictionary = sites[query]
+		_render_blocks(site_data.get("blocks", []))
+	else:
+		print("la functia _show_search_page dictionaru sites nu are ")
+		print(query)
+		print("\n")
+	
+	#var title = Label.new()
+	#title.text = "Search results for: " + query
+	#title.add_theme_font_size_override("font_size", 27)
+	#title.add_theme_color_override("font_color", Color.BLACK)
+	#page.add_child(title)
+	
 
-	var info = Label.new()
-	info.text = "This is a simulated search page.\nConnect a web browser integration to load real search results."
-	info.add_theme_color_override("font_color", Color("#444444"))
-	page.add_child(info)
+	#var info = Label.new()
+	#info.text = "This is a simulated search page.\nConnect a web browser integration to load real search results."
+	#info.add_theme_color_override("font_color", Color("#444444"))
+	#page.add_child(info)
 
 
 func _show_website_page(url: String) -> void:
@@ -350,3 +374,167 @@ func _show_website_page(url: String) -> void:
 	info.text = "Website address:\n" + url + "\n\nThis browser currently displays simulated pages.\nReal website rendering requires a WebView integration."
 	info.add_theme_color_override("font_color", Color("#444444"))
 	page.add_child(info)
+
+
+signal navigate_requested(url: String)
+signal download_requested(file_id: String)
+signal form_submitted(form_id: String, value: String, action: String)
+
+
+func _render_blocks(blocks: Array) -> void:
+	for raw_block in blocks:
+		if not (raw_block is Dictionary):
+			continue
+
+		var block: Dictionary = raw_block
+		var block_type: String = str(block.get("type", ""))
+
+		match block_type:
+			"spacer":
+				_add_spacer(float(block.get("height", 20.0)))
+			"heading":
+				_add_heading(
+					str(block.get("text", "")),
+					int(block.get("size", 24)),
+					str(block.get("align", "left")),
+					str(block.get("color", "#202124"))
+				)
+			"text":
+				_add_text(
+					str(block.get("text", "")),
+					str(block.get("align", "left")),
+					str(block.get("color", "#202124"))
+				)
+			"links":
+				_add_links(
+					block.get("items", []),
+					str(block.get("align", "left"))
+				)
+			"link":
+				_add_link(
+					str(block.get("label", "Open")),
+					str(block.get("target", ""))
+				)
+			"download":
+				_add_download(
+					str(block.get("label", "file")),
+					str(block.get("file_id", ""))
+				)
+			"form":
+				_add_form(
+					str(block.get("id", "")),
+					str(block.get("placeholder", "")),
+					str(block.get("button", "Submit")),
+					str(block.get("action", ""))
+				)
+			_:
+				push_warning("Unknown block type: " + block_type)
+
+
+func _parse_align(align_name: String) -> HorizontalAlignment:
+	match align_name.to_lower():
+		"center":
+			return HORIZONTAL_ALIGNMENT_CENTER
+		"right":
+			return HORIZONTAL_ALIGNMENT_RIGHT
+		_:
+			return HORIZONTAL_ALIGNMENT_LEFT
+
+
+func _add_spacer(height: float) -> void:
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0.0, height)
+	page.add_child(spacer)
+
+
+func _add_heading(text: String, font_size: int, align: String, color_hex: String) -> void:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = _parse_align(align)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", Color(color_hex))
+	page.add_child(label)
+
+
+func _add_text(bbcode: String, align: String, color_hex: String) -> void:
+	var rtl := RichTextLabel.new()
+	rtl.bbcode_enabled = true
+	rtl.fit_content = true
+	rtl.scroll_active = false
+	rtl.selection_enabled = true
+
+	var h_align := _parse_align(align)
+	if h_align == HORIZONTAL_ALIGNMENT_CENTER:
+		rtl.text = "[center][color=" + color_hex + "]" + bbcode + "[/color][/center]"
+	elif h_align == HORIZONTAL_ALIGNMENT_RIGHT:
+		rtl.text = "[right][color=" + color_hex + "]" + bbcode + "[/color][/right]"
+	else:
+		rtl.text = "[color=" + color_hex + "]" + bbcode + "[/color]"
+
+	rtl.meta_clicked.connect(func(meta): navigate_requested.emit(str(meta)))
+	page.add_child(rtl)
+
+
+func _add_links(items: Variant, align: String) -> void:
+	if not (items is Array):
+		return
+
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 12)
+
+	match _parse_align(align):
+		HORIZONTAL_ALIGNMENT_CENTER:
+			list.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			list.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_:
+			list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+	for item in items:
+		if not (item is Dictionary):
+			continue
+		var link := LinkButton.new()
+		link.text = str(item.get("label", "Link"))
+		link.add_theme_font_size_override("font_size", 22)
+		link.add_theme_color_override("font_color", Color("#1a73e8"))
+		link.add_theme_color_override("font_hover_color", Color("#174ea6"))
+		link.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
+		var target := str(item.get("target", ""))
+		link.pressed.connect(func(): navigate_requested.emit(target))
+		list.add_child(link)
+
+	page.add_child(list)
+
+
+func _add_link(label_text: String, target: String) -> void:
+	var btn := Button.new()
+	btn.text = label_text
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.pressed.connect(func(): navigate_requested.emit(target))
+	page.add_child(btn)
+
+
+func _add_download(label_text: String, file_id: String) -> void:
+	var btn := Button.new()
+	btn.text = "Download: " + label_text
+	btn.pressed.connect(func(): download_requested.emit(file_id))
+	page.add_child(btn)
+
+
+func _add_form(form_id: String, placeholder: String, button_text: String, action: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+
+	var input := LineEdit.new()
+	input.placeholder_text = placeholder
+	input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var submit := Button.new()
+	submit.text = button_text
+
+	submit.pressed.connect(func(): form_submitted.emit(form_id, input.text, action))
+	input.text_submitted.connect(func(val: String): form_submitted.emit(form_id, val, action))
+
+	row.add_child(input)
+	row.add_child(submit)
+	page.add_child(row)
