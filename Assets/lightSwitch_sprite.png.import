@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct6bhctkmyosj"
-path="res://.godot/imported/lanterna_icon.png-50a2775d0d4a1786d449772fea36308f.ctex"
+uid="uid://c80577ko5uuur"
+path="res://.godot/imported/lightSwitch_sprite.png-2bfcde79b2351e8fbbfc8c77f6e9a8f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/lanterna_icon.png"
-dest_files=["res://.godot/imported/lanterna_icon.png-50a2775d0d4a1786d449772fea36308f.ctex"]
+source_file="res://Assets/lightSwitch_sprite.png"
+dest_files=["res://.godot/imported/lightSwitch_sprite.png-2bfcde79b2351e8fbbfc8c77f6e9a8f2.ctex"]
 
 [params]
 

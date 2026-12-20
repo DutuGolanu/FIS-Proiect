@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const ICONS := {
-	"lanterna": "res://Assets/lanterna_icon.png",
+	"lanterna": "res://Assets/flashlight.png",
 }
 
 @onready var slots: HBoxContainer = $Slots

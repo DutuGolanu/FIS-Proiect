@@ -1,7 +1,7 @@
-
 extends Node2D
 
 @onready var player = $PlayerCharacter
+@onready var pc: Area2D = $pc
 
 func _ready() -> void:
 	var label = $RichTextLabel
@@ -13,9 +13,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	$RichTextLabel.hide()
-
 	if $pc.get_overlapping_bodies():
 		$RichTextLabel.show()
-
 		if Input.is_action_just_pressed("interact"):
-			get_tree().change_scene_to_file("res://Scenes/pc.tscn")
+			get_tree().change_scene_to_file("res://Scenes/pc_interface.tscn")
