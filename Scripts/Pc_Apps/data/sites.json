@@ -1,0 +1,158 @@
+{
+  "New Tab": {
+	"comentariu": "exista New Tab in fisieru asta json ca poate pe viitor punem toate datele in fisier aci",
+	"title": "New Tab",
+	"description": "Pagina de start a Super Secret Browser.",
+	"keywords": ["home", "start", "search"],
+	"category": "system",
+	"blocks": [
+	  { "type": "spacer", "height": 35 },
+	  { "type": "heading", "text": "Super Secret Browser", "size": 42, "align": "center", "color": "#000103" },
+	  { "type": "text", "text": "Search the web", "color": "#666666", "align": "left" },
+	  {
+		"type": "links",
+		"align": "center",
+		"items": [
+		  { "label": "website 1", "target": "https://purr-archive.local" },
+		  { "label": "website 2", "target": "https://site2.local" },
+		  { "label": "website 3", "target": "https://site3.local" },
+		  { "label": "website 4", "target": "https://site4.local" },
+		  { "label": "website 5", "target": "https://site5.local" }
+		]
+	  }
+	]
+  },
+  "https://purr-archive.local": {
+	"title": "PurrArchive",
+	"description": "Cat photo collection, field notes, and sleep archives.",
+	"keywords": ["cats", "feline", "purr", "archive"],
+	"blocks": [
+	  {
+		"type": "heading",
+		"text": "PurrArchive — Feline Index",
+		"size": 30,
+		"align": "center",
+		"color": "red"
+	  },
+	  {
+		"type": "text",
+		"text": "Welcome. We only upload cats sleeping in cardboard boxes and short observer notes here.",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "heading",
+		"text": "Recent Entries",
+		"size": 20,
+		"align": "left",
+		"color": "black"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#01 Zazu[/b].",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/zazu1.jpg"
+	  },
+		  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/zazu2.jpg"
+	  },
+	  {
+		"type": "text",
+		"text": "Zazu is a widely recognized gray tabby cat featured in popular internet memes, originally shared on Instagram by @zazubabyman.
+ Distinguished by an intense, vacant stare, the feline has become an enduring symbol of humorous bewilderment across digital platforms.",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#02 Rigby the Cat[/b].",
+		"color": "black",
+		"align": "left"
+	  },
+		  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/rigby1.jpeg"
+	  },
+	  {
+		"type": "text",
+		"text": "Rigby the Cat, also known as Cat Sticking Tongue Out or Cat Peeing, refers to a cat best known for a GIF in which she stares at the camera with her tongue poking out while a liquid sprays at the camera as if she were peeing. The GIF comes from the TikTok and Instagram pages @IamRigbyCat, which Rigby's owner operates. Rigby has a neurological condition called \"fainting goat syndrome\", which causes her muscles to stiffen up and become paralyzed when she gets excited. The condition results in her making some unique and funny expressions, often with her tongue sticking out. The Rigby \"peeing\" video was posted in late March 2025 and gained traction in subsequent weeks as it became used in reaction memes.",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "text",
+		"text": "[b]#03 Sisi[/b]",
+		"color": "black",
+		"align": "left"
+	  },
+		  {
+		"type": "text",
+		"text": "This one eats, sleeps and exists.",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/sisi1.jpeg"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/sisi2.jpeg"
+
+	  },
+	  {
+		"type": "link",
+		"label": "View error log (purr-archive.local/debug)",
+		"target": "https://purr-archive.local/debug"
+	  },
+	  {
+		"type": "download",
+		"label": "cat_wallpaper_pack.zip",
+		"file_id": "purr_pack_01"
+	  }
+	]
+  },
+  "https://purr-archive.local/debug": {
+	"title": "PurrArchive // Debug",
+	"description": "Session dump for the feline node.",
+	"keywords": ["debug", "cats", "key"],
+	"category": "system",
+	"access": "public",
+	"blocks": [
+	  {
+		"type": "heading",
+		"text": "Session Dump",
+		"size": 24,
+		"align": "left",
+		"color": "#7ee787"
+	  },
+	  {
+		"type": "text",
+		"text": "ERR_NO_MOUSE_FOUND // token_b64: [color=#141619]N0T-A-R3AL-K3Y[/color] (check seg1+seg2+seg3 from index).",
+		"color": "#8b949e",
+		"align": "left"
+	  },
+	  {
+		"type": "link",
+		"label": "Back to PurrArchive",
+		"target": "https://purr-archive.local"
+	  }
+	]
+  },
+  "https://site2.local": {
+  },
+  "https://site3.local": {
+  },
+  "https://site4.local": {
+  },
+}
