@@ -32,7 +32,7 @@
 		"text": "PurrArchive — Feline Index",
 		"size": 30,
 		"align": "center",
-		"color": "red"
+		"color": "red",
 	  },
 	  {
 		"type": "text",
@@ -65,8 +65,7 @@
 	  },
 	  {
 		"type": "text",
-		"text": "Zazu is a widely recognized gray tabby cat featured in popular internet memes, originally shared on Instagram by @zazubabyman.
- Distinguished by an intense, vacant stare, the feline has become an enduring symbol of humorous bewilderment across digital platforms.",
+		"text": "The meme originates from a photo of Zazu, a gray tabby cat owned by the \"@zazubabyman\" instagram account, showing the cat with a blank, exhausted stare as if saying \"I'm tired.\" This image quickly became a template for reaction memes depicting awkwardness, disbelief, or low-energy vibes. The post has garnered significant engagement, helping it spread to TikTok (@zazubabyman_ for related content) and meme generators like Imgflip.",
 		"color": "black",
 		"align": "left"
 	  },
@@ -112,7 +111,7 @@
 	  },
 	  {
 		"type": "link",
-		"label": "View error log (purr-archive.local/debug)",
+		"label": "Super secret cat game",
 		"target": "https://purr-archive.local/debug"
 	  },
 	  {
@@ -124,27 +123,18 @@
   },
   "https://purr-archive.local/debug": {
 	"title": "PurrArchive // Debug",
-	"description": "Session dump for the feline node.",
-	"keywords": ["debug", "cats", "key"],
-	"category": "system",
-	"access": "public",
+	"description": "Cat mini game",
 	"blocks": [
 	  {
 		"type": "heading",
-		"text": "Session Dump",
+		"text": "Aici va fi un joculet cu pisici",
 		"size": 24,
-		"align": "left",
+		"align": "center",
 		"color": "#7ee787"
 	  },
 	  {
-		"type": "text",
-		"text": "ERR_NO_MOUSE_FOUND // token_b64: [color=#141619]N0T-A-R3AL-K3Y[/color] (check seg1+seg2+seg3 from index).",
-		"color": "#8b949e",
-		"align": "left"
-	  },
-	  {
 		"type": "link",
-		"label": "Back to PurrArchive",
+		"label": "Back to the main site",
 		"target": "https://purr-archive.local"
 	  }
 	]

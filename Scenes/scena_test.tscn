@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cg1oilfsxmmrq" path="res://Scripts/scena_test.gd" id="1_wwd7t"]
 [ext_resource type="PackedScene" uid="uid://dtts8papnyqr3" path="res://Scenes/locker.tscn" id="2_qlky2"]
-[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/player.tscn" id="3_hxath"]
 [ext_resource type="PackedScene" uid="uid://byhh54lqyaxk5" path="res://Scenes/noir.tscn" id="4_g2tnf"]
+[ext_resource type="PackedScene" uid="uid://fe04lx08pprm" path="res://Scenes/player_character.tscn" id="4_vbjs7"]
 
 [node name="scena_cu_locker" type="Node2D" unique_id=387327066]
 script = ExtResource("1_wwd7t")
@@ -11,10 +11,13 @@ script = ExtResource("1_wwd7t")
 [node name="locker" parent="." unique_id=1239547774 instance=ExtResource("2_qlky2")]
 position = Vector2(388, 177)
 
-[node name="Player" parent="." unique_id=611474890 instance=ExtResource("3_hxath")]
-position = Vector2(900, 309)
-
 [node name="Noir" parent="." unique_id=2032087295 instance=ExtResource("4_g2tnf")]
 position = Vector2(108, 95)
+reaction_time = 2.0
+stay_duration = 5.0
+epsilon = -0.5
+
+[node name="PlayerCharacter" parent="." unique_id=1444347173 instance=ExtResource("4_vbjs7")]
+position = Vector2(639, 493)
 
 [editable path="locker"]

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cycm30vgf78ap"]
 
-[ext_resource type="Script" uid="uid://d0c6yybucjnbi" path="res://Scripts/pc.gd" id="1_vdjpl"]
+[ext_resource type="Script" uid="uid://d0c6yybucjnbi" path="res://Scripts/pc.gd" id="1_cyams"]
 [ext_resource type="Texture2D" uid="uid://b24ls7rkak32g" path="res://Assets/Pixel Cursor (480x160).png" id="2_touer"]
 [ext_resource type="Texture2D" uid="uid://bb5ltnudvvx87" path="res://Assets/linuxpenguin.jpg" id="3_cyams"]
+[ext_resource type="Script" path="res://Scripts/Pc_Apps/browser.gd" id="4_ndlf7"]
 
 [node name="Pc" type="Control" unique_id=928619354]
 layout_mode = 3
@@ -11,7 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_vdjpl")
+script = ExtResource("1_cyams")
 
 [node name="MarginiPc" type="Control" parent="." unique_id=1012847278]
 layout_mode = 1
@@ -25,8 +26,8 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 1.0
-offset_bottom = 41.0
+offset_top = -1.0
+offset_bottom = 39.0
 grow_horizontal = 2
 color = Color(0, 0, 0, 1)
 
@@ -61,6 +62,8 @@ top_level = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_left = -1.0
+offset_right = -1.0
 offset_bottom = 80.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 28
@@ -80,9 +83,23 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 40.0
-offset_top = 41.0
+offset_top = 38.0
 offset_right = -40.0
-offset_bottom = -40.0
+offset_bottom = -43.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_cyams")
+
+[node name="browser_SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1867931790]
+visible = false
+layout_mode = 0
+offset_left = 286.0
+offset_top = 74.0
+offset_right = 949.0
+offset_bottom = 586.0
+script = ExtResource("4_ndlf7")
+
+[node name="browser_SubViewport" type="SubViewport" parent="browser_SubViewportContainer" unique_id=190165748]
+handle_input_locally = false
+size = Vector2i(750, 512)
+render_target_update_mode = 0

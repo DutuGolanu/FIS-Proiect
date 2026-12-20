@@ -15,7 +15,7 @@ signal caught
 signal escaped
 
 func _ready() -> void:
-	player = get_node("../Player")
+	player = get_node("../PlayerCharacter")
 	warning_sound = $warning_sound
 
 func start_encounter(enemy_orientation : Vector2) -> void:

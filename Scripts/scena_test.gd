@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var locker = $locker
-@onready var player = $Player
+@onready var player = $PlayerCharacter
 @onready var text = $locker/RichTextLabel
 @onready var noir = $Noir
 # Called when the node enters the scene tree for the first time.

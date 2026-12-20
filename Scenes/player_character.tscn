@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://fe04lx08pprm"]
+
+[ext_resource type="Script" uid="uid://bng2i7qufnc8n" path="res://Scripts/player_character.gd" id="1_cmdk4"]
+[ext_resource type="Texture2D" uid="uid://ca1rjacriexgb" path="res://Assets/player.png" id="2_wko77"]
+[ext_resource type="PackedScene" uid="uid://bebca44ttha2j" path="res://Scenes/flashlight.tscn" id="3_o0f8b"]
+[ext_resource type="Texture2D" uid="uid://cbosvt246mr82" path="res://Assets/lanterna_con.png" id="4_wko77"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb3n0"]
+atlas = ExtResource("2_wko77")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ons1q"]
+atlas = ExtResource("2_wko77")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajo0r"]
+atlas = ExtResource("2_wko77")
+region = Rect2(128, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flf3p"]
+atlas = ExtResource("2_wko77")
+region = Rect2(256, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcng2"]
+atlas = ExtResource("2_wko77")
+region = Rect2(384, 256, 128, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vllde"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb3n0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ons1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajo0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flf3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcng2")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vllde"]
+radius = 38.078865
+
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=1444347173]
+script = ExtResource("1_cmdk4")
+
+[node name="Flashlight" parent="." unique_id=573605052 instance=ExtResource("3_o0f8b")]
+position = Vector2(0, -63)
+energy = 0.9
+texture = ExtResource("4_wko77")
+offset = Vector2(0, 0)
+texture_scale = 2.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2085874068]
+position = Vector2(0.9999981, -83)
+scale = Vector2(0.65625, 0.65625)
+sprite_frames = SubResource("SpriteFrames_vllde")
+animation = &"run"
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=767729220]
+position = Vector2(0, -39.000004)
+scale = Vector2(0.98040825, 1.0180316)
+shape = SubResource("CircleShape2D_vllde")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1826621480]
+position = Vector2(0, -130)

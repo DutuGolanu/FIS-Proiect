@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2kbu1cyd5uct"
-path="res://.godot/imported/Fundal_main_menu.jpg-dc28b7e652224478f863dc92f08457f2.ctex"
+uid="uid://b443omxaaty8n"
+path="res://.godot/imported/exit_default.png-07b5d3d21c444eec0ced2109246d5931.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Fundal_main_menu.jpg"
-dest_files=["res://.godot/imported/Fundal_main_menu.jpg-dc28b7e652224478f863dc92f08457f2.ctex"]
+source_file="res://Assets/exit_default.png"
+dest_files=["res://.godot/imported/exit_default.png-07b5d3d21c444eec0ced2109246d5931.ctex"]
 
 [params]
 

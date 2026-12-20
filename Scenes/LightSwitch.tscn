@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://r6of2uoy1a3m"]
+
+[ext_resource type="Script" uid="uid://byw2vtc72kjs1" path="res://Scripts/light_switch.gd" id="1_2ch34"]
+[ext_resource type="Texture2D" uid="uid://c80577ko5uuur" path="res://Assets/lightSwitch_sprite.png" id="2_xny18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81842"]
+size = Vector2(45, 22.5)
+
+[node name="LightSwitch" type="Area2D" unique_id=7776795]
+script = ExtResource("1_2ch34")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805415164]
+position = Vector2(-9.536742e-07, 4.000001)
+scale = Vector2(0.925, 0.6)
+texture = ExtResource("2_xny18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1846481597]
+position = Vector2(-0.5, -5.25)
+shape = SubResource("RectangleShape2D_81842")

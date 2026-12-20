@@ -407,12 +407,11 @@ func _render_blocks(blocks: Array) -> void:
 
 		var block: Dictionary = raw_block
 		var block_type: String = str(block.get("type", ""))
-
+		var color = _parse_color(str(block.get("color", "black")))
 		match block_type:
 			"spacer":
 				_add_spacer(float(block.get("height", 20.0)))
 			"heading":
-				var color = _parse_color(str(block.get("color", "black")))
 				_add_heading(
 					str(block.get("text", "")),
 					int(block.get("size", 24)),
@@ -420,7 +419,12 @@ func _render_blocks(blocks: Array) -> void:
 					color
 				)
 			"text":
-				var color = _parse_color(str(block.get("color", "black")))
+				_add_text(
+					str(block.get("text", "")),
+					str(block.get("align", "left")),
+					color
+				)
+			"text":
 				_add_text(
 					str(block.get("text", "")),
 					str(block.get("align", "left")),
@@ -488,7 +492,6 @@ func _add_text(bbcode: String, align: String, color: Color) -> void:
 	rtl.fit_content = true
 	rtl.scroll_active = false
 	rtl.selection_enabled = true
-
 	var content := "[color=#%s]%s[/color]" % [color.to_html(false), bbcode]
 	match _parse_align(align):
 		HORIZONTAL_ALIGNMENT_CENTER:
@@ -499,6 +502,7 @@ func _add_text(bbcode: String, align: String, color: Color) -> void:
 	rtl.text = content
 	rtl.meta_clicked.connect(func(meta): navigate_requested.emit(str(meta)))
 	page.add_child(rtl)
+
 
 func _add_links(items: Variant, align: String) -> void:
 	if not (items is Array):
@@ -563,7 +567,6 @@ func _add_form(form_id: String, placeholder: String, button_text: String, action
 	row.add_child(input)
 	row.add_child(submit)
 	page.add_child(row)
-	
 func _add_image(path:String,align:String)-> void:
 	var texture := load(path) as Texture2D
 	if texture == null:
@@ -585,4 +588,3 @@ func _add_image(path:String,align:String)-> void:
 			rect.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	
 	page.add_child(rect)
-	

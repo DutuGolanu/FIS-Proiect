@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dn82e0vssmpnp" path="res://Assets/images.png" id="3_77m2h"]
 [ext_resource type="AudioStream" uid="uid://pwv3wo78j4v6" path="res://Assets/Sounds/soumages-jumpscare-v3-335600.mp3" id="3_tpn2s"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dpawh"]
+radius = 84.0
+
 [node name="Noir" type="CharacterBody2D" unique_id=2032087295]
 script = ExtResource("1_t4vxg")
 reaction_time = null
@@ -16,3 +19,6 @@ stream = ExtResource("3_tpn2s")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1013358354]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_77m2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134829911]
+shape = SubResource("CircleShape2D_dpawh")
