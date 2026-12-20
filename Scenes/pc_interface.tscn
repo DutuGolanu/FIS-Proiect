@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d0c6yybucjnbi" path="res://Scripts/pc.gd" id="1_cyams"]
 [ext_resource type="Texture2D" uid="uid://b24ls7rkak32g" path="res://Assets/Pixel Cursor (480x160).png" id="2_touer"]
 [ext_resource type="Texture2D" uid="uid://bb5ltnudvvx87" path="res://Assets/linuxpenguin.jpg" id="3_cyams"]
-[ext_resource type="Script" uid="uid://b7c4y08trcrxa" path="res://Scripts/Pc_Apps/browser.gd" id="4_ndlf7"]
+[ext_resource type="Script" path="res://Scripts/Pc_Apps/browser.gd" id="4_ndlf7"]
 
 [node name="Pc" type="Control" unique_id=928619354]
 layout_mode = 3
@@ -83,12 +83,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 40.0
-
 offset_top = 38.0
 offset_right = -40.0
 offset_bottom = -43.0
-
-
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_cyams")

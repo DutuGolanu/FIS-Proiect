@@ -31,13 +31,13 @@
 		"type": "heading",
 		"text": "PurrArchive — Feline Index",
 		"size": 30,
-		"align": "left",
-		"color": "#e6edf3"
+		"align": "center",
+		"color": "red",
 	  },
 	  {
 		"type": "text",
 		"text": "Welcome. We only upload cats sleeping in cardboard boxes and short observer notes here.",
-		"color": "#9aa4b2",
+		"color": "black",
 		"align": "left"
 	  },
 	  {
@@ -45,29 +45,73 @@
 		"text": "Recent Entries",
 		"size": 20,
 		"align": "left",
-		"color": "#e6edf3"
+		"color": "black"
 	  },
 	  {
 		"type": "text",
-		"text": "[b]#01 Mochi[/b] — sleeps 18 hours on the radiator. Upload note: [code]seg1=7K9-[/code]",
-		"color": "#c9d1d9",
+		"text": "[b]#01 Zazu[/b].",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/zazu1.jpg"
+	  },
+		  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/zazu2.jpg"
+	  },
+	  {
+		"type": "text",
+		"text": "The meme originates from a photo of Zazu, a gray tabby cat owned by the \"@zazubabyman\" instagram account, showing the cat with a blank, exhausted stare as if saying \"I'm tired.\" This image quickly became a template for reaction memes depicting awkwardness, disbelief, or low-energy vibes. The post has garnered significant engagement, helping it spread to TikTok (@zazubabyman_ for related content) and meme generators like Imgflip.",
+		"color": "black",
 		"align": "left"
 	  },
 	  {
 		"type": "text",
-		"text": "[b]#02 Ash[/b] — tracks the monitor cursor. [color=#141619]seg2=M4X2-[/color] Nothing unusual in the log.",
-		"color": "#c9d1d9",
+		"text": "[b]#02 Rigby the Cat[/b].",
+		"color": "black",
+		"align": "left"
+	  },
+		  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/rigby1.jpeg"
+	  },
+	  {
+		"type": "text",
+		"text": "Rigby the Cat, also known as Cat Sticking Tongue Out or Cat Peeing, refers to a cat best known for a GIF in which she stares at the camera with her tongue poking out while a liquid sprays at the camera as if she were peeing. The GIF comes from the TikTok and Instagram pages @IamRigbyCat, which Rigby's owner operates. Rigby has a neurological condition called \"fainting goat syndrome\", which causes her muscles to stiffen up and become paralyzed when she gets excited. The condition results in her making some unique and funny expressions, often with her tongue sticking out. The Rigby \"peeing\" video was posted in late March 2025 and gained traction in subsequent weeks as it became used in reaction memes.",
+		"color": "black",
 		"align": "left"
 	  },
 	  {
 		"type": "text",
-		"text": "[b]#03 Pixel[/b] — accidentally wiped /tmp/meow. [code]seg3=Q8R[/code]",
-		"color": "#c9d1d9",
+		"text": "[b]#03 Sisi[/b]",
+		"color": "black",
 		"align": "left"
+	  },
+		  {
+		"type": "text",
+		"text": "This one eats, sleeps and exists.",
+		"color": "black",
+		"align": "left"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/sisi1.jpeg"
+	  },
+	  {
+		"type": "image",
+		"align": "left",
+		"path": "res://Assets/cat_site/sisi2.jpeg"
+
 	  },
 	  {
 		"type": "link",
-		"label": "View error log (purr-archive.local/debug)",
+		"label": "Super secret cat game",
 		"target": "https://purr-archive.local/debug"
 	  },
 	  {
@@ -79,27 +123,18 @@
   },
   "https://purr-archive.local/debug": {
 	"title": "PurrArchive // Debug",
-	"description": "Session dump for the feline node.",
-	"keywords": ["debug", "cats", "key"],
-	"category": "system",
-	"access": "public",
+	"description": "Cat mini game",
 	"blocks": [
 	  {
 		"type": "heading",
-		"text": "Session Dump",
+		"text": "Aici va fi un joculet cu pisici",
 		"size": 24,
-		"align": "left",
+		"align": "center",
 		"color": "#7ee787"
 	  },
 	  {
-		"type": "text",
-		"text": "ERR_NO_MOUSE_FOUND // token_b64: [color=#141619]N0T-A-R3AL-K3Y[/color] (check seg1+seg2+seg3 from index).",
-		"color": "#8b949e",
-		"align": "left"
-	  },
-	  {
 		"type": "link",
-		"label": "Back to PurrArchive",
+		"label": "Back to the main site",
 		"target": "https://purr-archive.local"
 	  }
 	]

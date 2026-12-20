@@ -117,7 +117,7 @@ func _build_browser() -> void:
 
 	page = VBoxContainer.new()
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page.add_theme_constant_override("separation", 15)
+	#page.add_theme_constant_override("separation", 15)
 	page.add_theme_stylebox_override(
 		"panel", _style(Color.WHITE)
 	)
@@ -380,6 +380,25 @@ signal navigate_requested(url: String)
 signal download_requested(file_id: String)
 signal form_submitted(form_id: String, value: String, action: String)
 
+const PALETTE := {
+	"black": Color("#000000"),
+	"white": Color("#ffffff"),
+	"red": Color("#e53935"),
+	"green": Color("#43a047"),
+	"blue": Color("#1e88e5"),
+	"yellow": Color("#fdd835"),
+	"orange": Color("#fb8c00"),
+	"purple": Color("#8e24aa"),
+	"gray": Color("#757575"),
+	"cyan": Color("#00acc1"),
+}
+
+func _parse_color(raw_color: String) -> Color:
+	var key := raw_color.strip_edges().to_lower()
+	if PALETTE.has(key):
+		return PALETTE[key]
+	push_warning("Unknown color in JSON: " + raw_color)
+	return Color()
 
 func _render_blocks(blocks: Array) -> void:
 	for raw_block in blocks:
@@ -388,7 +407,7 @@ func _render_blocks(blocks: Array) -> void:
 
 		var block: Dictionary = raw_block
 		var block_type: String = str(block.get("type", ""))
-
+		var color = _parse_color(str(block.get("color", "black")))
 		match block_type:
 			"spacer":
 				_add_spacer(float(block.get("height", 20.0)))
@@ -397,13 +416,19 @@ func _render_blocks(blocks: Array) -> void:
 					str(block.get("text", "")),
 					int(block.get("size", 24)),
 					str(block.get("align", "left")),
-					str(block.get("color", "#202124"))
+					color
 				)
 			"text":
 				_add_text(
 					str(block.get("text", "")),
 					str(block.get("align", "left")),
-					str(block.get("color", "#202124"))
+					color
+				)
+			"text":
+				_add_text(
+					str(block.get("text", "")),
+					str(block.get("align", "left")),
+					color
 				)
 			"links":
 				_add_links(
@@ -427,6 +452,11 @@ func _render_blocks(blocks: Array) -> void:
 					str(block.get("button", "Submit")),
 					str(block.get("action", ""))
 				)
+			"image":
+				_add_image(
+					str(block.get("path","")),
+					str(block.get("align",""))
+				)
 			_:
 				push_warning("Unknown block type: " + block_type)
 
@@ -447,30 +477,29 @@ func _add_spacer(height: float) -> void:
 	page.add_child(spacer)
 
 
-func _add_heading(text: String, font_size: int, align: String, color_hex: String) -> void:
+func _add_heading(text: String, font_size: int, align: String, color: Color) -> void:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = _parse_align(align)
 	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", Color(color_hex))
+	label.add_theme_color_override("font_color", color)
 	page.add_child(label)
 
 
-func _add_text(bbcode: String, align: String, color_hex: String) -> void:
+func _add_text(bbcode: String, align: String, color: Color) -> void:
 	var rtl := RichTextLabel.new()
 	rtl.bbcode_enabled = true
 	rtl.fit_content = true
 	rtl.scroll_active = false
 	rtl.selection_enabled = true
+	var content := "[color=#%s]%s[/color]" % [color.to_html(false), bbcode]
+	match _parse_align(align):
+		HORIZONTAL_ALIGNMENT_CENTER:
+			content = "[center]" + content + "[/center]"
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			content = "[right]" + content + "[/right]"
 
-	var h_align := _parse_align(align)
-	if h_align == HORIZONTAL_ALIGNMENT_CENTER:
-		rtl.text = "[center][color=" + color_hex + "]" + bbcode + "[/color][/center]"
-	elif h_align == HORIZONTAL_ALIGNMENT_RIGHT:
-		rtl.text = "[right][color=" + color_hex + "]" + bbcode + "[/color][/right]"
-	else:
-		rtl.text = "[color=" + color_hex + "]" + bbcode + "[/color]"
-
+	rtl.text = content
 	rtl.meta_clicked.connect(func(meta): navigate_requested.emit(str(meta)))
 	page.add_child(rtl)
 
@@ -538,3 +567,24 @@ func _add_form(form_id: String, placeholder: String, button_text: String, action
 	row.add_child(input)
 	row.add_child(submit)
 	page.add_child(row)
+func _add_image(path:String,align:String)-> void:
+	var texture := load(path) as Texture2D
+	if texture == null:
+		print("textura nu s-a incarcat bine")
+		return
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var actual_width_used = $browser_SubViewport.size.x*0.35
+	var actual_height_used = $browser_SubViewport.size.y*0.35
+	rect.custom_minimum_size = Vector2(actual_width_used,actual_height_used)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	match _parse_align(align):
+		HORIZONTAL_ALIGNMENT_CENTER:
+			rect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			rect.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_:
+			rect.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	
+	page.add_child(rect)
