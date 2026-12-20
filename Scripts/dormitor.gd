@@ -13,6 +13,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	$RichTextLabel.hide()
+	
 	if $pc.get_overlapping_bodies():
 		$RichTextLabel.show()
 		if Input.is_action_just_pressed("interact"):

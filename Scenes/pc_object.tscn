@@ -3,12 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://cbjtltp3hbbxw" path="res://Assets/pc_sprite.png" id="1_k4ksx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8s7el"]
-size = Vector2(167.07317, 237)
+size = Vector2(167.07317, 98)
 
 [node name="pc" type="Area2D" unique_id=926163527]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590579625]
-position = Vector2(3.9999948, -42.5)
+position = Vector2(3.9999948, 27)
 scale = Vector2(1.64, 1)
 shape = SubResource("RectangleShape2D_8s7el")
 
