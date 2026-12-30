@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b7pls7tgrn65"]
+
+[ext_resource type="Texture2D" uid="uid://tp8kthmko0um" path="res://Assets/Sister.png" id="1_jdra8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfotw"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(256, 0, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sshxl"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tb26"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(0, 0, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6bxj"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76ajf"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(128, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k128g"]
+atlas = ExtResource("1_jdra8")
+region = Rect2(256, 256, 128, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ke4x3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfotw")
+}],
+"loop": 1,
+"name": &"free",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sshxl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tb26")
+}],
+"loop": 1,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6bxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76ajf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6bxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k128g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6bxj")
+}],
+"loop": 1,
+"name": &"wiggle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ke4x3"]
+radius = 59.211487
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1102303540]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=190754949]
+position = Vector2(0, -131)
+sprite_frames = SubResource("SpriteFrames_ke4x3")
+animation = &"wiggle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=223289967]
+position = Vector2(1, -61)
+shape = SubResource("CircleShape2D_ke4x3")

@@ -13,7 +13,7 @@ tile_map_data = PackedByteArray("AAD/////AgADAAEAAAAAAP//AgADAAEAAAD+////AgAFAAE
 tile_set = ExtResource("1_7ou0k")
 
 [node name="PlayerCharacter" parent="." unique_id=1444347173 instance=ExtResource("2_peskq")]
-position = Vector2(-74, 487)
+position = Vector2(1830, -5422)
 
 [node name="DebugLabels" type="Node" parent="." unique_id=770553663]
 
@@ -150,11 +150,11 @@ text = "Supply Closet 1
 label_settings = SubResource("LabelSettings_ke4x3")
 
 [node name="Label_Office_1" type="Label" parent="DebugLabels" unique_id=1676500639]
-offset_left = 5891.0
+offset_left = 6041.0
 offset_top = -8829.0
-offset_right = 6622.0
+offset_right = 6772.0
 offset_bottom = -8412.0
-text = "Supply Closet Office "
+text = "Office "
 label_settings = SubResource("LabelSettings_ke4x3")
 
 [node name="Label_StairwellW_0" type="Label" parent="DebugLabels" unique_id=674758809]
@@ -212,10 +212,10 @@ text = "Stairwell E 0
 label_settings = SubResource("LabelSettings_ke4x3")
 
 [node name="Label_StaffRoom_0" type="Label" parent="DebugLabels" unique_id=2053289977]
-offset_left = -340.0
-offset_top = -5316.0
-offset_right = 249.0
-offset_bottom = -5039.0
+offset_left = -399.0
+offset_top = -5553.0
+offset_right = 190.0
+offset_bottom = -5136.0
 text = "StaffRoom 0
 "
 label_settings = SubResource("LabelSettings_ke4x3")
@@ -248,8 +248,8 @@ points = PackedVector2Array(-4941, -9204, -4929, -8318)
 default_color = Color(0.21314862, 0.76452523, 0, 1)
 
 [node name="Line2D10" type="Line2D" parent="DebugLines" unique_id=2039727156]
-position = Vector2(4612, 4414)
-points = PackedVector2Array(-2773, -10865, -2757, -9953)
+position = Vector2(4704, 4322)
+points = PackedVector2Array(-2847, -10772, -2860, -9898)
 default_color = Color(0.21314862, 0.76452523, 0, 1)
 
 [node name="Line2D17" type="Line2D" parent="DebugLines" unique_id=201860505]
