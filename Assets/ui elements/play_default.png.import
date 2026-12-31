@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpp42fo8klgr4"
-path="res://.godot/imported/Noir.png-025afebdfde053f0b47c55d027a6ed53.ctex"
+uid="uid://ywj8s3a6w5g8"
+path="res://.godot/imported/play_default.png-833fcef21259072e3e7ce4598f19c407.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Noir.png"
-dest_files=["res://.godot/imported/Noir.png-025afebdfde053f0b47c55d027a6ed53.ctex"]
+source_file="res://Assets/ui elements/play_default.png"
+dest_files=["res://.godot/imported/play_default.png-833fcef21259072e3e7ce4598f19c407.ctex"]
 
 [params]
 

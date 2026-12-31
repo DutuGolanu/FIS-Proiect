@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byhh54lqyaxk5"]
 
 [ext_resource type="Script" uid="uid://d04q4a34sa17m" path="res://Scripts/enemies/noir.gd" id="1_t4vxg"]
-[ext_resource type="Texture2D" uid="uid://cpp42fo8klgr4" path="res://Assets/Noir.png" id="3_77m2h"]
+[ext_resource type="Texture2D" uid="uid://cpp42fo8klgr4" path="res://Assets/Enemy Sprites/Noir.png" id="3_77m2h"]
 [ext_resource type="AudioStream" uid="uid://pwv3wo78j4v6" path="res://Assets/Sounds/soumages-jumpscare-v3-335600.mp3" id="3_tpn2s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdawy"]

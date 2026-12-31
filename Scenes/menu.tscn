@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c08k8ei11c345" path="res://Scripts/menu.gd" id="1_1rerr"]
 [ext_resource type="Texture2D" uid="uid://ho2lvq3ysebt" path="res://Assets/Main Menu.png" id="2_cayip"]
-[ext_resource type="Texture2D" uid="uid://ywj8s3a6w5g8" path="res://Assets/play_default.png" id="3_158mb"]
-[ext_resource type="Texture2D" uid="uid://ee6cjv3toeik" path="res://Assets/settings_default.png" id="4_wwsa2"]
-[ext_resource type="Texture2D" uid="uid://b443omxaaty8n" path="res://Assets/exit_default.png" id="5_jsrd8"]
+[ext_resource type="Texture2D" uid="uid://ywj8s3a6w5g8" path="res://Assets/ui elements/play_default.png" id="3_158mb"]
+[ext_resource type="Texture2D" uid="uid://ee6cjv3toeik" path="res://Assets/ui elements/settings_default.png" id="4_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://b443omxaaty8n" path="res://Assets/ui elements/exit_default.png" id="5_jsrd8"]
+
 
 [node name="Menu" type="Control" unique_id=1008628476]
 layout_mode = 3

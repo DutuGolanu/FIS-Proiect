@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4t1concui7t6"
-path="res://.godot/imported/playerAnimated.png-f3b807cc5872451fa59370bfa25e8776.ctex"
+uid="uid://cpp42fo8klgr4"
+path="res://.godot/imported/Noir.png-15f2a7535492d09b4ebd1fa1cca85e13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/playerAnimated.png"
-dest_files=["res://.godot/imported/playerAnimated.png-f3b807cc5872451fa59370bfa25e8776.ctex"]
+source_file="res://Assets/Enemy Sprites/Noir.png"
+dest_files=["res://.godot/imported/Noir.png-15f2a7535492d09b4ebd1fa1cca85e13.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brsqosqvnm7ct"
-path="res://.godot/imported/batteries.png-2f3a40a1b1405ebba45adbf64a572ad0.ctex"
+uid="uid://bqs65114eyb8u"
+path="res://.godot/imported/slasher.png-96b401f78d10f8db69a9e970288cd8e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/batteries.png"
-dest_files=["res://.godot/imported/batteries.png-2f3a40a1b1405ebba45adbf64a572ad0.ctex"]
+source_file="res://Assets/Enemy Sprites/slasher.png"
+dest_files=["res://.godot/imported/slasher.png-96b401f78d10f8db69a9e970288cd8e7.ctex"]
 
 [params]
 

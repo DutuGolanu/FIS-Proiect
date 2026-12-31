@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0pslxtn4k11y"
-path="res://.godot/imported/boltcutters.png-0563b82e2226ecd08a39c3891183f41c.ctex"
+uid="uid://ee6cjv3toeik"
+path="res://.godot/imported/settings_default.png-99d4afd314deedf25135556a1080e4c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/boltcutters.png"
-dest_files=["res://.godot/imported/boltcutters.png-0563b82e2226ecd08a39c3891183f41c.ctex"]
+source_file="res://Assets/ui elements/settings_default.png"
+dest_files=["res://.godot/imported/settings_default.png-99d4afd314deedf25135556a1080e4c2.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duoxjbi2quehw"
-path="res://.godot/imported/lockpick.png-5bca4d96f99a0d4536b7a7e15f5e4e02.ctex"
+uid="uid://cjnfx7r0jx6qp"
+path="res://.godot/imported/coin.png-34655133330d8dec8db242dedcde9d7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/lockpick.png"
-dest_files=["res://.godot/imported/lockpick.png-5bca4d96f99a0d4536b7a7e15f5e4e02.ctex"]
+source_file="res://Assets/money/coin.png"
+dest_files=["res://.godot/imported/coin.png-34655133330d8dec8db242dedcde9d7e.ctex"]
 
 [params]
 

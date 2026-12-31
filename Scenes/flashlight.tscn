@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bebca44ttha2j"]
 
-[ext_resource type="Texture2D" uid="uid://bxtpyljad6lpq" path="res://Assets/flashlight.png" id="1_5higp"]
+[ext_resource type="Texture2D" uid="uid://bxtpyljad6lpq" path="res://Assets/items/flashlight.png" id="1_5higp"]
 [ext_resource type="Script" uid="uid://bwrrnagmuq0nw" path="res://Scripts/Scripts.flashlight.gd" id="2_ocaxa"]
+
 
 [sub_resource type="Gradient" id="Gradient_h3kvc"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)

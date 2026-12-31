@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxtpyljad6lpq"
-path="res://.godot/imported/flashlight.png-8330afeffcf46318cbaca0ba3c9fc1aa.ctex"
+uid="uid://duoxjbi2quehw"
+path="res://.godot/imported/lockpick.png-3af05a92f0cfb465a939af4d0d56fd9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/flashlight.png"
-dest_files=["res://.godot/imported/flashlight.png-8330afeffcf46318cbaca0ba3c9fc1aa.ctex"]
+source_file="res://Assets/items/lockpick.png"
+dest_files=["res://.godot/imported/lockpick.png-3af05a92f0cfb465a939af4d0d56fd9c.ctex"]
 
 [params]
 
